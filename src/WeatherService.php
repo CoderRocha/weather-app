@@ -11,8 +11,8 @@ class WeatherService
     private Client $client;
 
     public function __construct() {
-        $this->apiKey = getenv('WEATHER_API_KEY');
-        $this->apiEndpoint = getenv('WEATHER_API_URL');
+        $this->apiKey = $_SERVER['WEATHER_API_KEY'] ?? '';
+        $this->apiEndpoint = $_SERVER['WEATHER_API_URL'] ?? '';
         $this->client = new Client([
             'verify' => false
         ]);
