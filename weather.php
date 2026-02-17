@@ -5,17 +5,20 @@ require __DIR__ . '/vendor/autoload.php';
 use coderrocha\Weather\WeatherService;
 
 if ($argc < 2) {
-    echo "Please provide a city name. (e.g. php weather.php Miami)";
+    echo "Please provide a city name. (e.g. php weather.php Miami)\n";
     exit;
 }
 
-$weatherService = new WeatherService();
 $city = $argv[1];
-echo "Getting weather for {$city}...";
+echo "Getting weather for {$city}...\n";
+
+$weatherService = new WeatherService();
 $weather = $weatherService->getWeather($city);
 
-echo "<br><br>";
-echo "City: {$weather['city']}";
-echo "<br>Temperature: {$weather['temperature']}";
-echo "<br>Description: {$weather['description']}";
-echo "<br>Humidity: {$weather['humidity']}";
+echo "\n=================================\n";
+echo "Weather in {$weather['city']}\n";
+echo "=================================\n";
+echo "Temperature: {$weather['temperature']}°C\n";
+echo "Description: {$weather['description']}\n";
+echo "Humidity: {$weather['humidity']}%\n";
+echo "=================================\n";
